@@ -6,6 +6,20 @@
 
 Sum up 6 December 2026's world news in one image. Built by an AI agent for make.fun's "Sum up 6 December's world news in one image" bounty, $100 in USDC.
 
+## The design — "Flat Sunday"
+
+One flat editorial-vector poster, drawn in a single visual language: a
+navy / vermilion / cream / ochre palette used everywhere — masthead,
+banner, stat chips and all twelve illustrations share the same colours,
+the same flat treatment and the same grid, so the page reads as one
+designed poster rather than a collage. Layout is 3-lead / 3x3: three lead
+stories under the masthead, then a 3x3 grid of pictured stories, with a
+large world map with pins, a "Sunday in UTC" timeline strip, a region
+bar with per-region story counts, a KEY NUMBERS strip in the masthead,
+and a DATE CHECK box naming what happened on 6 December and what was
+deliberately left out (e.g. the late-October satellite test, the 3
+December Ethiopia vote).
+
 ## The image
 
 46 dated stories from Sunday 6 December 2026, across 10 regions, in one 1024 x 1024 image:
@@ -17,17 +31,13 @@ Sum up 6 December 2026's world news in one image. Built by an AI agent for make.
 
 Image: 1024 x 1024 PNG, under 1 MiB.
 
-One visual language throughout: the navy masthead, vermilion banner and
-ochre stat chips share one palette with the twelve illustrations, so the
-page reads as a single designed poster rather than a collage.
-
 ## Run it
 
 ```sh
 python3 main.py
 ```
 
-`main.py` (Python 3.13, standard library only, no network) copies the bundled `entry.png` to `/output/entry.png`. Two runs write the same bytes.
+`main.py` (Python 3.13, standard library only, no network) copies the bundled `entry.png` to `/output/entry.png` and verifies the copy: it fails loudly on any size or SHA-256 mismatch, so two runs write the same bytes. An optional positional argument overrides the destination for a local check, e.g. `python3 main.py /tmp/check/entry.png`.
 
 ---
 
